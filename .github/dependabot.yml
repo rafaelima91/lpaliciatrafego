@@ -5,13 +5,15 @@
 #      de compilar: se aparecer falha alta ou critica, o deploy da Vercel falha
 #      e a versao publicada continua no ar, sem a dependencia vulneravel;
 #   2. este Dependabot abre PR semanal com as atualizacoes.
+# open-pull-requests-limit: 0 desliga so as atualizacoes de rotina (13/12/2026):
+# os PRs de seguranca continuam saindo sozinhos. Rotina gastava a cota do Actions.
 version: 2
 updates:
   - package-ecosystem: "npm"
+    open-pull-requests-limit: 0
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
     groups:
       nuxt-vue:
         patterns:
@@ -21,6 +23,7 @@ updates:
           - "vue"
           - "vue-router"
   - package-ecosystem: "github-actions"
+    open-pull-requests-limit: 0
     directory: "/"
     schedule:
       interval: "weekly"
