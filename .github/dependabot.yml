@@ -1,0 +1,26 @@
+# Por que este arquivo existe: depois do incidente de seguranca de 12/12/2026
+# (invasao por falha publica de dependencia), toda landing
+# tem duas travas:
+#   1. o build roda `npm audit` (so dependencias de producao, nivel high) antes
+#      de compilar: se aparecer falha alta ou critica, o deploy da Vercel falha
+#      e a versao publicada continua no ar, sem a dependencia vulneravel;
+#   2. este Dependabot abre PR semanal com as atualizacoes.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      nuxt-vue:
+        patterns:
+          - "nuxt"
+          - "@nuxt/*"
+          - "@nuxtjs/*"
+          - "vue"
+          - "vue-router"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -122,3 +122,10 @@ Landing page para venda de agentes de IA que atuam como gestor de tráfego opera
 ---
 
 Se precisar de mais detalhes técnicos, consulte também o tailwind.config.js e os arquivos de componentes em app/components.
+
+## Segurança das dependências
+
+Depois do incidente de segurança de 12/12/2026 (invasão por falha pública de dependência):
+
+- o build roda `npm audit --omit=dev --audit-level=high` (script `prebuild`) antes de compilar. Se alguma dependência de produção tiver falha alta ou crítica, o build (e o deploy da Vercel) falha e a versão publicada continua no ar. Para consertar: atualizar a dependência (ou um `overrides` no package.json para a transitiva) até o audit zerar. Nunca tire a trava para passar;
+- o Dependabot (`.github/dependabot.yml`) abre PR semanal com as atualizações.
